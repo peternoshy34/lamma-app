@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+// Signing values come from the environment on CI, so no secret is in the repo.
+// Locally: export LAMMA_KEYSTORE, LAMMA_STORE_PASS, LAMMA_KEY_PASS before building.
+android {
+  namespace 'com.peter.spy'
+  compileSdk 34
+  defaultConfig { applicationId 'com.peter.spygame'; minSdk 26; targetSdk 34; versionCode 36; versionName '6.10' }
+  signingConfigs {
+    rel {
+      storeFile file(System.getenv('LAMMA_KEYSTORE') ?: '../spy.jks')
+      storePassword System.getenv('LAMMA_STORE_PASS')
+      keyAlias System.getenv('LAMMA_KEY_ALIAS') ?: 'spy'
+      keyPassword System.getenv('LAMMA_KEY_PASS')
+    }
+  }
+  buildTypes { release { signingConfig signingConfigs.rel } }
+}
